@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "second-op-bot",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "game.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Flag for second opinion",
+        "description": "Ask other mods to review this post",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/flag-post"
+      },
+      {
+        "label": "Create second opinion queue",
+        "description": "Create the mod collaboration queue post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-queue-post"
+      }
+    ]
+  },
+  "forms": {
+    "flagForm": "/internal/form/flag-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "second_op_bot_dev"
+  }
+}
